@@ -253,6 +253,17 @@
   .tag.freetext{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-border)}
 
   .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .news{margin-top:22px;padding:18px 22px}
+  .news .news-tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#fbf8f2;background:var(--accent);border-radius:999px;padding:4px 12px;margin-bottom:8px}
+  .news p{margin:0;font-size:17px;line-height:1.55;color:var(--ink)}
+  #downloads{display:block}
+  .dl-group{border:1.5px solid var(--glass-border);border-radius:14px;padding:16px 18px;margin-top:14px;background:rgba(255,255,255,.35)}
+  .dl-group.dl-new{border-color:var(--accent);background:var(--accent-soft)}
+  .dl-group h3{margin:0 0 4px;font-size:21px;line-height:1.3;color:var(--ink)}
+  .dl-group h3 .dl-badge{display:inline-block;vertical-align:middle;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:3px 10px;margin-right:8px;background:var(--accent);color:#fbf8f2}
+  .dl-group.dl-old h3 .dl-badge{background:var(--muted)}
+  .dl-group.dl-docs h3 .dl-badge{background:var(--faint)}
+  .dl-group .dl-desc{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--muted)}
   .btn{border:1px solid var(--accent);background:var(--accent);color:#fbf8f2;border-radius:999px;padding:11px 18px;font-weight:600;cursor:pointer;font-size:14px;transition:transform .15s;min-height:44px}
   .btn:hover{transform:translateY(-2px)}
   .btn.sec{background:rgba(255,255,255,.4);color:var(--accent-deep)}
@@ -349,6 +360,15 @@
     <h1 class="lead" data-i18n="lead">От сырой выгрузки анкет – к чистым данным и готовому кодбуку. Без ручной рутины.</h1>
     <p class="sub" data-i18n="sub">Инструмент для историков, социологов, филологов и всех, кто работает с анкетами. Чистит выгрузки Google&nbsp;/&nbsp;Яндекс&nbsp;/&nbsp;MS&nbsp;Forms, строит кодбук и готовит файлы для SPSS и jamovi.</p>
   </header>
+
+  <section class="news zone" data-lang="ru" aria-label="Что нового">
+    <span class="news-tag">Что нового · 13 декабря 2026</span>
+    <p><b>В режиме опроса синтаксис для PSPP теперь скачивается одним файлом.</b> Данные встроены прямо в него, поэтому путь к <code>cleaned_data.csv</code> вписывать больше не нужно: откройте файл в PSPP и выберите «Выполнить → Все». Этот файл работает только в PSPP. Прежний синтаксис, который подходит и для SPSS, остался в блоке «Старая версия», а файл <code>cleaned_data.csv</code> для jamovi и Excel лежит в блоке «Данные и документация».</p>
+  </section>
+  <section class="news zone hidden" data-lang="en" aria-label="What's new">
+    <span class="news-tag">What's new · 13 December 2026</span>
+    <p><b>In survey mode, PSPP syntax now comes as a single file.</b> The data are embedded in it, so you no longer need to type the path to <code>cleaned_data.csv</code>: open the file in PSPP and choose Run → All. This file works in PSPP only. The previous syntax, which also works in SPSS, is still under "Old version", and <code>cleaned_data.csv</code> for jamovi and Excel is under "Data and documentation".</p>
+  </section>
 
   <section class="cb-howto zone" data-lang="ru">
     <h2>Как это работает</h2>
@@ -610,9 +630,9 @@
         <div data-i18n="warn3"><b>3. Громкие выводы на 15 анкетах.</b> Маленькая выборка → осторожные формулировки.</div>
       </div>
 
-    <!--  <div class="course-cta">
+      <div class="course-cta">
         <p data-i18n="courseCta"><b>Хотите разобраться глубже?</b> Курс «Основы статистики для историков» уже на Stepik. Пошагово: как выбрать метод под свои данные, прочитать вывод SPSS и сформулировать результат для исследования. <a href="https://stepik.org/a/295414" target="_blank" rel="noopener" aria-label="Перейти к курсу «Основы статистики для историков», откроется в новой вкладке">Перейти к курсу →</a></p>
-      </div> -->
+      </div>
 
       <p class="share-note" data-i18n="shareNote">Можно свободно делиться этим файлом с коллегами и студентами.</p>
     </div>
@@ -730,6 +750,14 @@ var I18N={
     cbHeaders:['#','Переменная','Метка/вопрос','Тип','Valid','Пропуски','Уник.','Диапазон / частые'],
     issHeaders:['Переменная','Проблема','Описание','Предложение'], issEmpty:'Проблем не обнаружено ✅',
     mapHeaders:['Переменная','Исходный вопрос'], prevNote:'Первые 30 строк.',
+    dlNewBadge:'Новая версия',dlNewTitle:'Один файл для PSPP',
+    dlNewDesc:'Данные встроены в синтаксис. Откройте файл в PSPP и выберите «Выполнить → Все». Путь к файлу вписывать не нужно. Только для PSPP: SPSS такой файл не открывает, для него берите старую версию.',
+    dlOldBadge:'Старая версия',dlOldTitle:'Синтаксис для SPSS и PSPP',
+    dlOldDescSurvey:'Положите spss_syntax.sps в одну папку с cleaned_data.csv из блока ниже, откройте .sps и выберите Run → All («Выполнить → Все»). Если программа не находит данные, впишите в строку GET DATA полный путь к cleaned_data.csv.',
+    dlOldDescCodebook:'Положите spss_syntax.sps в одну папку с data_copy.csv из блока ниже, откройте .sps и запустите. Если программа не находит данные, впишите в строку GET DATA полный путь к data_copy.csv.',
+    dlDocsBadge:'Файлы',dlDocsTitle:'Данные и документация',
+    dlDocsDescSurvey:'cleaned_data.csv: очищенные данные. Открываются напрямую в jamovi и Excel и нужны для старой версии синтаксиса. Чтобы в jamovi были метки переменных и значений, выполните новый синтаксис в PSPP и сохраните данные в формате .sav. Codebook.md и Codebook.rtf описывают каждую переменную; .rtf открывается в Word.',
+    dlDocsDescCodebook:'data_copy.csv: копия исходных данных без изменений. Codebook.md и Codebook.rtf описывают каждую переменную; .rtf открывается в Word.',
     dlnoteSurvey:'Сохраните cleaned_data.csv и файл .sps в одну папку, откройте .sps в SPSS и нажмите Run → All – SPSS сам загрузит данные и проставит метки переменных и значений. Импортировать CSV или переносить данные вручную не нужно.',
     dlnoteCodebook:'В этом режиме «data_copy.csv» – копия исходных данных без изменений; главный результат – Codebook.md (или Codebook.rtf, если удобнее открыть в Word).',
     issues:{
@@ -834,6 +862,14 @@ var I18N={
     cbHeaders:['#','Variable','Label/question','Type','Valid','Missing','Uniq.','Range / top values'],
     issHeaders:['Variable','Issue','Description','Suggestion'], issEmpty:'No issues found ✅',
     mapHeaders:['Variable','Original question'], prevNote:'First 30 rows.',
+    dlNewBadge:'New version',dlNewTitle:'One file for PSPP',
+    dlNewDesc:'The data are embedded in the syntax. Open the file in PSPP and choose Run → All. No file path to edit. PSPP only: SPSS cannot open this file, use the old version for SPSS.',
+    dlOldBadge:'Old version',dlOldTitle:'Syntax for SPSS and PSPP',
+    dlOldDescSurvey:'Put spss_syntax.sps in the same folder as cleaned_data.csv from the block below, open the .sps file and choose Run → All. If the data are not found, type the full path to cleaned_data.csv in the GET DATA line.',
+    dlOldDescCodebook:'Put spss_syntax.sps in the same folder as data_copy.csv from the block below, open the .sps file and run it. If the data are not found, type the full path to data_copy.csv in the GET DATA line.',
+    dlDocsBadge:'Files',dlDocsTitle:'Data and documentation',
+    dlDocsDescSurvey:'cleaned_data.csv: the cleaned data. It opens directly in jamovi and Excel and is needed for the old syntax. To get variable and value labels in jamovi, run the new syntax in PSPP and save the data as .sav. Codebook.md and Codebook.rtf describe every variable; the .rtf file opens in Word.',
+    dlDocsDescCodebook:'data_copy.csv: an unchanged copy of the original data. Codebook.md and Codebook.rtf describe every variable; the .rtf file opens in Word.',
     dlnoteSurvey:'Save cleaned_data.csv and the .sps file in the same folder, open the .sps file in SPSS and press Run → All – SPSS will load the data itself and apply the variable and value labels. No need to import the CSV or copy data by hand.',
     dlnoteCodebook:'"data_copy.csv" is an unchanged copy of the original data in this mode; the main output is Codebook.md (or Codebook.rtf if you\'d rather open it in Word).',
     issues:{
@@ -1007,20 +1043,38 @@ function codebookRTF(headers,profiles,nrows){
   L.push('}');
   return L.join('\n');
 }
-function spssSyntax(headers,profiles,mlog){var L=[
+function inlineCell(v){if(isBlank(v))return'';var s=String(v).replace(/\r\n|\r|\n/g,' ');return'"'+s.replace(/"/g,'""')+'"';}
+function spssSyntaxInline(headers,profiles,mlog,rows){
+  var L=spssSyntax(headers,profiles,mlog).split('\n');
+  var g=-1;for(var i=0;i<L.length;i++){if(L[i].indexOf('GET DATA ')===0){g=i;break;}}
+  var e=g;while(e<L.length&&L[e].slice(-1)!=='.')e++;
+  var head=[
+  '* Синтаксис PSPP со встроенными данными (сделано в Codebook).',
+  '* КАК ЗАПУСТИТЬ:',
+  '* 1) Откройте PSPP: Файл -> Открыть, выберите этот файл (.sps).',
+  '* 2) В окне синтаксиса выберите Выполнить -> Все (Run -> All).',
+  '* Данные уже внутри файла, ниже между BEGIN DATA и END DATA.',
+  '* Путь к cleaned_data.csv указывать не нужно, отдельный CSV не нужен.',
+  '* Для SPSS используйте старую версию: cleaned_data.csv и spss_syntax.sps.',
+  ''];
+  var get=L[g].replace(/\/FILE="[^"]*"/,"/FILE=INLINE /ENCODING='UTF-8'").replace('/FIRSTCASE=2','/FIRSTCASE=1');
+  var data=['BEGIN DATA'];for(var r=0;r<rows.length;r++)data.push(rows[r].map(inlineCell).join(','));data.push('END DATA.');
+  return head.concat(["SET LOCALE='UTF-8'.",get],L.slice(g+1,e+1),data,L.slice(e+1)).join('\n');
+}
+function spssSyntax(headers,profiles,mlog,dataName){var L=[
   '* Автосгенерированный синтаксис SPSS.',
   '* КАК ЗАПУСТИТЬ:',
-  '* 1) Сохраните этот файл и cleaned_data.csv в ОДНУ папку.',
+  '* 1) Сохраните этот файл и '+(dataName||'cleaned_data.csv')+' в ОДНУ папку.',
   '* 2) Откройте SPSS – открывать или создавать базу заранее не нужно.',
   '* 3) File -> Open -> Syntax... и выберите этот файл (.sps).',
   '* 4) Выделите весь текст (Ctrl+A) и нажмите Run -> All (или Ctrl+R).',
   '* SPSS сам прочитает CSV командой GET DATA и создаст датасет с нужными',
   '* именами переменных, типами, метками переменных и значений –',
   '* копировать данные вручную из Excel не нужно.',
-  '* Если появится ошибка "не найден файл" – замените ниже "cleaned_data.csv"',
-  '* на полный путь к файлу, например "C:\\Users\\Имя\\Downloads\\cleaned_data.csv".',
+  '* Если появится ошибка "не найден файл" – замените ниже "'+(dataName||'cleaned_data.csv')+'"',
+  '* на полный путь к файлу, например "C:\\Users\\Имя\\Downloads\\'+(dataName||'cleaned_data.csv')+'".',
   '',
-  'GET DATA /TYPE=TXT /FILE="cleaned_data.csv" /DELIMITERS="," /QUALIFIER=\'"\' /FIRSTCASE=2 /VARIABLES='];for(var i=0;i<headers.length;i++){var p=profiles[i];var t=p.type==='integer'?'F8.0':(p.type==='number'?'F12.3':'A255');L.push('  '+headers[i]+' '+t);}L[L.length-1]=L[L.length-1]+'.';L.push('EXECUTE.','','VARIABLE LABELS');for(var i=0;i<profiles.length;i++){var p=profiles[i];if(p.label)L.push('  '+p.name+' "'+String(p.label).replace(/"/g,"'")+'"');}L[L.length-1]=L[L.length-1]+'.';var scaled=[];for(var i=0;i<profiles.length;i++){if(profiles[i].valueLabels)scaled.push(profiles[i]);}if(scaled.length){L.push('','VALUE LABELS');for(var i=0;i<scaled.length;i++){var p=scaled[i];var codes=Object.keys(p.valueLabels).sort(function(a,b){return Number(a)-Number(b);});var parts=[];for(var c=0;c<codes.length;c++)parts.push(codes[c]+' "'+p.valueLabels[codes[c]].replace(/"/g,"'")+'"');L.push('  '+(i?'/':'')+p.name+' '+parts.join(' '));}L[L.length-1]=L[L.length-1]+'.';}var bin=[];for(var i=0;i<profiles.length;i++){if(profiles[i].name.indexOf('__')>=0&&profiles[i].type==='integer')bin.push(profiles[i].name);}if(bin.length){L.push('','VALUE LABELS');for(var i=0;i<bin.length;i++)L.push('  '+(i?'/':'')+bin[i]+' 0 "нет" 1 "да"');L[L.length-1]=L[L.length-1]+'.';}L.push('EXECUTE.');return L.join('\n');}
+  'GET DATA /TYPE=TXT /FILE="'+(dataName||'cleaned_data.csv')+'" /DELIMITERS="," /QUALIFIER=\'"\' /FIRSTCASE=2 /VARIABLES='];for(var i=0;i<headers.length;i++){var p=profiles[i];var t=p.type==='integer'?'F8.0':(p.type==='number'?'F12.3':'A255');L.push('  '+headers[i]+' '+t);}L[L.length-1]=L[L.length-1]+'.';L.push('EXECUTE.','','VARIABLE LABELS');for(var i=0;i<profiles.length;i++){var p=profiles[i];if(p.label)L.push('  '+p.name+' "'+String(p.label).replace(/"/g,"'")+'"');}L[L.length-1]=L[L.length-1]+'.';var scaled=[];for(var i=0;i<profiles.length;i++){if(profiles[i].valueLabels)scaled.push(profiles[i]);}if(scaled.length){L.push('','VALUE LABELS');for(var i=0;i<scaled.length;i++){var p=scaled[i];var codes=Object.keys(p.valueLabels).sort(function(a,b){return Number(a)-Number(b);});var parts=[];for(var c=0;c<codes.length;c++)parts.push(codes[c]+' "'+p.valueLabels[codes[c]].replace(/"/g,"'")+'"');L.push('  '+(i?'/':'')+p.name+' '+parts.join(' '));}L[L.length-1]=L[L.length-1]+'.';}var bin=[];for(var i=0;i<profiles.length;i++){if(profiles[i].name.indexOf('__')>=0&&profiles[i].type==='integer')bin.push(profiles[i].name);}if(bin.length){L.push('','VALUE LABELS');for(var i=0;i<bin.length;i++)L.push('  '+(i?'/':'')+bin[i]+' 0 "нет" 1 "да"');L[L.length-1]=L[L.length-1]+'.';}L.push('EXECUTE.');return L.join('\n');}
 function parseCSV(text){var rows=[],row=[],cur='',q=false;for(var i=0;i<text.length;i++){var c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}else{if(c==='"')q=true;else if(c===','){row.push(cur);cur='';}else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur='';}else if(c==='\r'){}else cur+=c;}}if(cur!==''||row.length){row.push(cur);rows.push(row);}return rows.filter(function(r){return r.some(function(x){return String(x).trim()!=='';});});}
 
 /* ================= защита от не-табличных файлов ================= */
@@ -1235,11 +1289,15 @@ if(typeof document!=='undefined'){
     document.getElementById('panels').innerHTML=tabs.map(function(t,i){return '<div class="panel'+(i===0?' active':'')+'" data-p="'+t[0]+'">'+(panels[t[0]]||'')+'</div>';}).join('');
     document.querySelectorAll('.tab').forEach(function(tab){tab.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active');});tab.classList.add('active');document.querySelector('.panel[data-p="'+tab.dataset.p+'"]').classList.add('active');});});
 
-    DL={};var dataName=MODE==='survey'?'cleaned_data.csv':'data_copy.csv';DL[dataName]=toCSV(headers,rows);DL['Codebook.md']=codebookMD(headers,profiles,rows.length);DL['Codebook.rtf']=codebookRTF(headers,profiles,rows.length);DL['datapackage.json']=datapackageJSON(headers,profiles);DL['spss_syntax.sps']=spssSyntax(headers,profiles,mlog);if(qmap)DL['variable_map.md']=variableMapMD(qmap);if(MODE==='survey')DL['survey_summary.md']=surveySummaryMD(profiles,mlog,rows.length);
-    var order=MODE==='survey'?['cleaned_data.csv','Codebook.md','Codebook.rtf','spss_syntax.sps','datapackage.json','variable_map.md','survey_summary.md']:['Codebook.md','Codebook.rtf','spss_syntax.sps','datapackage.json','data_copy.csv'];
-    document.getElementById('downloads').innerHTML=order.map(function(f,i){return '<button class="btn'+(i>2?' sec':'')+'" data-f="'+f+'">⬇ '+f+'</button>';}).join('');
-    document.getElementById('dlnote').innerHTML=MODE==='survey'?S.dlnoteSurvey:S.dlnoteCodebook;
-    document.querySelectorAll('#downloads .btn').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f,isRtf=f.slice(-4)==='.rtf',mime=isRtf?'application/rtf':(f.slice(-4)==='.csv'?'text/csv':(f.slice(-5)==='.json'?'application/json':'text/plain'));var content=isRtf?DL[f]:('﻿'+DL[f]);var blob=new Blob([content],{type:mime+(isRtf?'':';charset=utf-8')});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f;a.click();});});
+    DL={};var dataName=MODE==='survey'?'cleaned_data.csv':'data_copy.csv';DL[dataName]=toCSV(headers,rows);DL['Codebook.md']=codebookMD(headers,profiles,rows.length);DL['Codebook.rtf']=codebookRTF(headers,profiles,rows.length);DL['datapackage.json']=datapackageJSON(headers,profiles);DL['spss_syntax.sps']=spssSyntax(headers,profiles,mlog,dataName);DL['pspp_syntax_with_data.sps']=spssSyntaxInline(headers,profiles,mlog,rows);if(qmap)DL['variable_map.md']=variableMapMD(qmap);if(MODE==='survey')DL['survey_summary.md']=surveySummaryMD(profiles,mlog,rows.length);
+    var btn=function(f,sec){return DL[f]==null?'':'<button class="btn'+(sec?' sec':'')+'" data-f="'+f+'">⬇ '+f+'</button>';};
+    var docs=['Codebook.md','Codebook.rtf','datapackage.json','variable_map.md','survey_summary.md'];
+    document.getElementById('downloads').innerHTML=
+      (MODE!=='survey'?'':'<div class="dl-group dl-new"><h3><span class="dl-badge">'+S.dlNewBadge+'</span>'+S.dlNewTitle+'</h3><p class="dl-desc">'+S.dlNewDesc+'</p><div class="btns">'+btn('pspp_syntax_with_data.sps')+'</div></div>')+
+      '<div class="dl-group dl-old"><h3><span class="dl-badge">'+S.dlOldBadge+'</span>'+S.dlOldTitle+'</h3><p class="dl-desc">'+(MODE==='survey'?S.dlOldDescSurvey:S.dlOldDescCodebook)+'</p><div class="btns">'+btn('spss_syntax.sps',true)+'</div></div>'+
+      '<div class="dl-group dl-docs"><h3><span class="dl-badge">'+S.dlDocsBadge+'</span>'+S.dlDocsTitle+'</h3><p class="dl-desc">'+(MODE==='survey'?S.dlDocsDescSurvey:S.dlDocsDescCodebook)+'</p><div class="btns">'+[dataName].concat(docs).map(function(f){return btn(f,true);}).join('')+'</div></div>';
+    document.getElementById('dlnote').innerHTML=MODE==='survey'?'':S.dlnoteCodebook;
+    document.querySelectorAll('#downloads .btn').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f,isRtf=f.slice(-4)==='.rtf',mime=isRtf?'application/rtf':(f.slice(-4)==='.csv'?'text/csv':(f.slice(-5)==='.json'?'application/json':'text/plain'));var content=(isRtf||f==='pspp_syntax_with_data.sps')?DL[f]:('﻿'+DL[f]);var blob=new Blob([content],{type:mime+(isRtf?'':';charset=utf-8')});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f;a.click();});});
   }
 
   /* ── шпаргалка: раскрытие по клику ── */
